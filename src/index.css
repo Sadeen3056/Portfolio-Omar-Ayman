@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body, #root { margin: 0; padding: 0; background: #121212; }
+body {
+  font-family: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  color: #ece3cd;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:focus-visible { outline: 2px solid #38d9f5; outline-offset: 3px; border-radius: 4px; }
+::selection { background: #38d9f5; color: #121212; }
+
+.hero-heading {
+  color: #ece3cd;
+  font-family: "Anton", Impact, sans-serif;
+  letter-spacing: -0.005em;
+}
+.font-display, .hero-heading, .font-serif { font-weight: 400 !important; }
+.chess-glyph { font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif; font-variant-emoji: text; line-height: 1; }
+
+.grain::after {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 0'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  filter: invert(1);
+  opacity: 0.05;
+}
+
+
+.loader-dot { fill: rgba(236,227,205,.18); r: 1.6px; transition: fill .25s, r .25s; }
+.loader-dot[data-on] { fill: #ece3cd; r: 2.2px; }
+
+.marquee-fade { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-fade, .hero-rise { transition: none !important; }
+  .hero-pill { animation: none !important; }
+}
+
+/* ---- casebook (3D sketchbook) ---- */
+.p3, .p3 * { transform-style: preserve-3d; }
+.cb-sprite { transition: transform .45s cubic-bezier(.2,.8,.3,1.2); transform-origin: 50% 50%; }
+.cb-sh svg { filter: drop-shadow(0 5px 5px rgba(40,16,4,.33)) drop-shadow(0 14px 16px rgba(40,16,4,.18)); }
+.cb-photo:hover .cb-sprite { transform: translateZ(26px) rotate(-3deg) scale(1.05); }
+.cb-card:hover .cb-sprite { transform: translateZ(20px) rotateX(-10deg) scale(1.03); }
+.cb-note:hover .cb-sprite { transform-origin: 50% 6%; animation: cb-sway 1.6s ease-in-out; }
+.cb-stand { transform: rotateX(-38deg); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2,.8,.3,1.2); }
+.cb-object:hover .cb-stand { transform: rotateX(-46deg) scale(1.04); }
+@keyframes cb-sway { 0%,100% { transform: rotate(0); } 22% { transform: rotate(3.2deg); } 50% { transform: rotate(-2.2deg); } 75% { transform: rotate(1.1deg); } }
+.cb-tab:hover .tab-diamond, .cb-tab:focus-visible .tab-diamond { transform: scale(1.14); }
+.cb-tab:disabled { opacity: .55; cursor: default; }
+.cb-ctl .ico { transition: transform .35s cubic-bezier(.2,.9,.3,1.3); }
+.cb-ctl:hover .ico, .cb-ctl:focus-visible .ico { transform: scale(1.12); }
+@media (prefers-reduced-motion: reduce) { .cb-sprite, .cb-stand, .cb-note:hover .cb-sprite { transition: none; animation: none; } }
+@keyframes cb-rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.cb-rise { animation: cb-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+
+/* ---- presentation layer: accent gradient, rings, marquee ---- */
+.accent-gradient { background: linear-gradient(90deg, #a8efff 0%, #38d9f5 55%, #1f9fcf 100%); }
+.gradient-ring { position: absolute; inset: -2px; border-radius: inherit; opacity: 0; transition: opacity .3s; background: linear-gradient(90deg, #a8efff, #38d9f5, #1f9fcf, #a8efff); background-size: 200% 100%; }
+.group:hover > .gradient-ring, .group:focus-visible > .gradient-ring { opacity: 1; animation: gradient-shift 6s ease infinite; }
+@keyframes gradient-shift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.halftone { background-image: radial-gradient(circle, #000 1px, transparent 1px); background-size: 4px 4px; opacity: .2; mix-blend-mode: multiply; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 40s linear infinite; }
+@keyframes pulse-dot { 0%,100% { box-shadow: 0 0 0 0 rgba(74,222,128,.55); } 50% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } }
+.pulse-dot { animation: pulse-dot 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .marquee-track, .pulse-dot, .group:hover > .gradient-ring { animation: none; } }
+
+/* ---- Arabic (RTL) ---- */
+html[lang="ar"] body,
+html[lang="ar"] .font-sans { font-family: "Cairo", "Hanken Grotesk Variable", "Segoe UI", Tahoma, ui-sans-serif, system-ui, sans-serif; }
+html[lang="ar"] .font-display,
+html[lang="ar"] .hero-heading,
+html[lang="ar"] .font-serif,
+html[lang="ar"] .vhs-t,
+html[lang="ar"] .vhs-d2 { font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; font-weight: 800 !important; text-transform: none; }
+html[lang="ar"] .font-editorial,
+html[lang="ar"] .vhs-y,
+html[lang="ar"] .vhs-d5 { font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; font-style: normal !important; }
+html[lang="ar"] em { font-style: normal; }
+/* tracking breaks Arabic letter joining */
+html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; }
+/* the big visual blocks keep their LTR geometry; their Arabic text still shapes correctly */
+html[dir="rtl"] #top, html[dir="rtl"] .vhs-host, html[dir="rtl"] #journal, html[dir="rtl"] #explorations,
+html[dir="rtl"] section[aria-label^="Journal"], html[dir="rtl"] .marquee-track { direction: ltr; }
+html[dir="rtl"] .vhs-t, html[dir="rtl"] .vhs-d4, html[dir="rtl"] .vhs-dleft { direction: rtl; }
+html[dir="rtl"] .vhs-dleft { text-align: right; }
+/* the hero name is an image-like lockup: keep its Latin display face */
+html[lang="ar"] #top .font-display { font-family: "Anton", Impact, sans-serif !important; font-weight: 400 !important; }
